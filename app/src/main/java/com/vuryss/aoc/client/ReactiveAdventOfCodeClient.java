@@ -5,6 +5,7 @@ import com.vuryss.aoc.PuzzleDayReference;
 import io.netty.handler.codec.http.HttpHeaderNames;
 import io.netty.handler.codec.http.cookie.Cookie;
 import io.netty.handler.codec.http.cookie.DefaultCookie;
+import io.netty.resolver.DefaultAddressResolverGroup;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.TextNode;
@@ -87,9 +88,10 @@ public class ReactiveAdventOfCodeClient implements AdventOfCodeClient {
 
     private ReactiveAdventOfCodeClient() {
         httpClient = HttpClient.create()
-            .baseUrl("https://adventofcode.com")
-            .headers(h -> h.set(HttpHeaderNames.USER_AGENT, "github.com/vuryss/aoc-java by vuryss@gmail.com"))
-            .responseTimeout(Duration.ofSeconds(5));
+                .resolver(DefaultAddressResolverGroup.INSTANCE)
+                .baseUrl("https://adventofcode.com")
+                .headers(h -> h.set(HttpHeaderNames.USER_AGENT, "github.com/vuryss/aoc-java by vuryss@gmail.com"))
+                .responseTimeout(Duration.ofSeconds(5));
     }
 
     private HttpClient authenticatedHttpClient() {
