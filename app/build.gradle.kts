@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.picocli)
     implementation(libs.dotenv.java)
     implementation(libs.reactor.netty.http)
+    implementation(libs.vavr)
 
     // External packages used by solutions and util.
     implementation(libs.commons.lang3)

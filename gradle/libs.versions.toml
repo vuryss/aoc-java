@@ -23,6 +23,7 @@ picocli = "4.7.7"
 reactor = "2025.0.7"
 shadow-plugin = "9.6.1"
 tamboui = "0.6.0-SNAPSHOT"
+vavr = "1.1.0"
 
 [libraries]
 clique = { module = "io.github.kusoroadeolu:clique-core", version.ref = "clique" }
@@ -52,6 +53,7 @@ reactor-netty-http = { module = "io.projectreactor.netty:reactor-netty-http" }
 tamboui-bom = { module = "dev.tamboui:tamboui-bom", version.ref = "tamboui" }
 tamboui-panama-backend = { module = "dev.tamboui:tamboui-panama-backend" }
 tamboui-toolkit = { module = "dev.tamboui:tamboui-toolkit" }
+vavr = { module = "io.vavr:vavr", version.ref = "vavr" }
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow-plugin" }
