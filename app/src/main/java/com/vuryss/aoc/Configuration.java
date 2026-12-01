@@ -27,6 +27,7 @@ public class Configuration {
 
         // Starting from 2025, AoC will have 12 challenges per day (December 1-12)
         MAX_CHALLENGES_PER_YEAR.put(2025, 12);
+        MAX_CHALLENGES_PER_YEAR.put(2026, 12);
     }
 
     public static int getMaxChallengesForYear(int year) {

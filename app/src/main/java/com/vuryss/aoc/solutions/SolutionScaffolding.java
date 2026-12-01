@@ -73,6 +73,7 @@ public class SolutionScaffolding {
             JavaFile
                 .builder("%s.event%s".formatted(packageName, puzzle.event()), solution)
                 .indent("    ")
+                .skipJavaLangImports(true)
                 .build()
                 .writeTo(sourceRoot);
         } catch (IOException e) {
