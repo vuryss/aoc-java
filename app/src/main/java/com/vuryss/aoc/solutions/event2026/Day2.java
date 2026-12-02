@@ -3,6 +3,9 @@ package com.vuryss.aoc.solutions.event2026;
 import com.vuryss.aoc.solutions.SolutionInterface;
 import io.vavr.Tuple;
 import io.vavr.collection.List;
+import io.vavr.collection.Map;
+
+import java.util.function.Function;
 
 @SuppressWarnings("unused")
 public class Day2 implements SolutionInterface {
@@ -48,13 +51,21 @@ public class Day2 implements SolutionInterface {
 
     private static List<Character> reorder(List<Character> program) {
         return List.unfoldRight(
-                Tuple.of('r', program),
+                Tuple.of('r', counts(program)),
                 state -> state.apply(
                         (current, remaining) -> remaining
-                            .maxBy(c -> distance(current, c))
-                            .map(next -> Tuple.of(next, Tuple.of(next, remaining.remove(next))))
+                                .keySet().maxBy(c -> distance(current, c))
+                                .map(next -> Tuple.of(next, Tuple.of(next, decrement(remaining, next))))
                 )
         );
+    }
+
+    private static Map<Character, Integer> counts(List<Character> program) {
+        return program.groupBy(Function.identity()).mapValues(List::size);
+    }
+
+    private static Map<Character, Integer> decrement(Map<Character, Integer> counts, char key) {
+        return counts.put(key, -1, Integer::sum).filterValues(v -> v > 0);
     }
 
     private static List<Character> inputToList(String input) {
