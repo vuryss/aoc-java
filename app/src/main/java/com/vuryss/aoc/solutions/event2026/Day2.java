@@ -1,11 +1,7 @@
 package com.vuryss.aoc.solutions.event2026;
 
 import com.vuryss.aoc.solutions.SolutionInterface;
-import io.vavr.Tuple;
 import io.vavr.collection.List;
-import io.vavr.collection.Map;
-
-import java.util.function.Function;
 
 @SuppressWarnings("unused")
 public class Day2 implements SolutionInterface {
@@ -49,23 +45,11 @@ public class Day2 implements SolutionInterface {
                 .longValue();
     }
 
+    // By sorting the program by characters based on their initial distance from 'r' in the pattern, we get the longest
+    // path directly.
+    // Starting from red, it visits r, v, b, g, y, o: the colors sorted by distance from red, farthest first.
     private static List<Character> reorder(List<Character> program) {
-        return List.unfoldRight(
-                Tuple.of('r', counts(program)),
-                state -> state.apply(
-                        (current, remaining) -> remaining
-                                .keySet().maxBy(c -> distance(current, c))
-                                .map(next -> Tuple.of(next, Tuple.of(next, decrement(remaining, next))))
-                )
-        );
-    }
-
-    private static Map<Character, Integer> counts(List<Character> program) {
-        return program.groupBy(Function.identity()).mapValues(List::size);
-    }
-
-    private static Map<Character, Integer> decrement(Map<Character, Integer> counts, char key) {
-        return counts.put(key, -1, Integer::sum).filterValues(v -> v > 0);
+        return program.sortBy(c -> -distance('r', c));
     }
 
     private static List<Character> inputToList(String input) {
