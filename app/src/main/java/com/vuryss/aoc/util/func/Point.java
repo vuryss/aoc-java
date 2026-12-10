@@ -18,4 +18,7 @@ public record Point(long x, long y) {
     public Point rotate() {
         return new Point(-y, x);
     }
+    public Point flipHorizontal() {
+        return new Point(-x, y);
+    }
 }

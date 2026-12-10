@@ -14,6 +14,9 @@ public class Point {
     public Point add(Point delta) {
         return new Point(x + delta.x, y + delta.y);
     }
+    public Point sub(Point delta) {
+        return new Point(x - delta.x, y - delta.y);
+    }
 
     public List<Point> surroundingPoints() {
         return List.of(
@@ -146,6 +149,14 @@ public class Point {
 
     public long sortingKeyTopLeft() {
         return (long) y << 32 | x;
+    }
+
+    public Point rotate() {
+        return new Point(-y, x);
+    }
+
+    public Point flipHorizontal() {
+        return new Point(-x, y);
     }
 
     public String toString() {
